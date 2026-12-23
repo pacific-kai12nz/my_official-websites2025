@@ -2,11 +2,18 @@
 const { lang = 'ja' } = Astro.props;
 const work2Src = lang === 'en' ? '/images/create-banner-en.jpeg' : '/images/create-banner-jp.jpeg';
 const work2Link = lang === 'en' ? '/en/topicks2' : '/topicks2';
+const melgoSrc = lang === 'en' ? '/images/melgo/banner-en.jpg' : '/images/melgo/banner-jp.jpg';
+const melgoLink = lang === 'en' ? '/en/melgo' : '/melgo';
 ---
 
 <div class="swiper">
   <div class="swiper-wrapper">
     <!-- Slideにリンクを追加 -->
+    <div class="swiper-slide">
+      <a href={melgoLink}>
+        <img src={melgoSrc} alt="MELGO" />
+      </a>
+    </div>
     <div class="swiper-slide">
       <a href="/topicks">
         <img src="/images/topicks1.png" alt="Slide 1" />
@@ -17,11 +24,13 @@ const work2Link = lang === 'en' ? '/en/topicks2' : '/topicks2';
         <img src={work2Src} alt="Slide 2" />
       </a>
     </div>
+    {/* KAI TAKES MELBOURNE は一時的に非表示
     <div class="swiper-slide">
       <a href={lang === 'en' ? '/en/topicks3' : '/topicks3'}>
         <img src="/images/topicks3.png" alt="Slide 3" />
       </a>
     </div>
+    */}
     <div class="swiper-slide">
       <a href="/works/work4">
         <img src="/images/comigsoon.jpg" alt="Slide 4" />

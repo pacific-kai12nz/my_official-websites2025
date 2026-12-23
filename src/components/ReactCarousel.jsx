@@ -5,9 +5,11 @@ import "swiper/css/pagination";
 
 const Carousel = ({ lang = 'ja' }) => {
   const works = [
+    { src: lang === 'en' ? "/images/melgo/banner-en.jpg" : "/images/melgo/banner-jp.jpg", title: "MELGO", link: lang === 'en' ? "/en/melgo" : "/melgo" },
     { src: "/images/topicks1.png", title: "WORK1", link: "/topicks" },
     { src: lang === 'en' ? "/images/create-banner-en.jpeg" : "/images/create-banner-jp.jpeg", title: "WORK2", link: lang === 'en' ? "/en/topicks2" : "/topicks2" },
-    { src: "/images/topicks3.png", title: "WORK3", link: lang === 'en' ? "/en/topicks3" : "/topicks3" },
+    // KAI TAKES MELBOURNE は一時的に非表示
+    // { src: "/images/topicks3.png", title: "WORK3", link: lang === 'en' ? "/en/topicks3" : "/topicks3" },
     { src: "/images/comigsoon.jpg", title: "WORK4", link: "" },
   ];
   return (

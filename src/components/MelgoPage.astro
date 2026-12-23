@@ -1,0 +1,760 @@
+---
+import "../styles/global.css";
+import Header from "../layouts/Header.astro";
+import Footer from "../layouts/Footer.astro";
+import LanguageToggle from "./LanguageToggle.astro";
+
+interface Props {
+  lang: "ja" | "en";
+}
+const { lang } = Astro.props;
+const img = (name: string) => `/images/melgo/${lang}-${name}.jpg`;
+
+const content = {
+  ja: {
+    title: "MELGO｜メルボルンの交通アプリ | KAI NAKAMURA",
+    description:
+      "電車・トラム・バス・V/Line・SkyBusの発車時刻、番線、遅れの理由、経路さがし。登録不要・無料・15言語対応の、メルボルンの交通アプリMELGO。",
+    store: "https://apps.apple.com/jp/app/melgo/id6850192237",
+    storeLabel: "App Storeで見る",
+    android: "Android版は準備中です",
+    heroTitle: ["メルボルンの移動を、", "もっとかんたんに。"],
+    heroText:
+      "電車・トラム・バスの発車時刻、番線、遅れとその理由。開いてすぐ使える、無料の交通アプリです。",
+    heroAlt: "MELGOのホーム画面。出発と到着を選んで経路をさがせる",
+    questionsTitle: "駅で困る、あの瞬間に。",
+    questions: ["代行バスって、どこから乗るの？", "なんで止まってるの？", "番線、変わった？"],
+    questionsText:
+      "メルボルンの交通は路線が多く、工事や代行バス、番線の変更もよくあります。公式の情報は正確ですが、多くは英語で、路線を知っている人向けに書かれています。MELGOは、それを自分の言葉で、ひと目でわかるようにしました。",
+    features: [
+      {
+        img: "live", color: "#0B7A3B",
+        title: "次の電車が、すぐわかる。",
+        text: "駅の発車時刻と番線を、30秒ごとに更新。番線が変わったときは、タイルの色でお知らせします。",
+        alt: "Flinders Street駅のリアルタイム発車案内",
+      },
+      {
+        img: "route", color: "#1C2A6B",
+        title: "乗りかえも、ひと目でわかる。",
+        text: "電車・トラム・バス・V/Line・SkyBusをまたいで経路をさがせます。今すぐ出発も、到着時刻からの検索もできます。",
+        alt: "Box HillからFrankstonまで、乗りかえ1回の経路",
+      },
+      {
+        img: "alerts", color: "#F08A00",
+        title: "遅れても、理由がわかる。",
+        text: "代行バス、遅れ、工事のお知らせを自動で翻訳。元の英語の文にも、いつでも切りかえられます。",
+        alt: "運行の変更を日本語で表示したお知らせ画面",
+      },
+      {
+        img: "firstlast", color: "#BE1014",
+        title: "始発も終電も、すぐわかる。",
+        text: "駅を通る路線ごとに、その日の始発と終電を表示。帰りが遅くなる日も、先に確認できます。",
+        alt: "路線ごとの始発と終電の一覧",
+      },
+    ],
+    langTitle: "15の言語で、そのまま使える。",
+    langText:
+      "メニューだけでなく、運行のお知らせも選んだ言語で読めます。電車とV/Lineの駅は「りっちもんど」のように、自分の言葉で入力してもさがせます。",
+    langHint: "言語を押すと、アプリの最初のひとことが変わります。",
+    langAlt: "15の言語から選べる言語設定画面",
+    trustTitle: "アカウント不要。追跡もなし。",
+    trustText: "位置情報は近くの駅をさがすためだけに使い、スマホの外には送りません。",
+    trustAlt: "文字の大きさやハイコントラストを選べる設定画面",
+    extras: [
+      ["電波がなくても", "時刻表はアプリの中。経路さがしと始発・終電は、オフラインでも使えます。"],
+      ["ホーム画面から", "ウィジェットを置けば、アプリを開かずに次の発車がわかります。"],
+      ["降りる駅もお知らせ", "出発する時間と降りる駅を、通知でお知らせします。"],
+      ["見やすい大きさで", "文字は3段階。ハイコントラストとシンプル表示も選べます。"],
+    ],
+    makingTitle: "デザインから公開まで、ひとりで。",
+    makingText:
+      "MELGOは、KAI NAKAMURAが企画、デザイン、開発、リリースまでを手がけた個人開発アプリです。英語が得意でない人も、お年寄りも、スマホが苦手な人も、開いてすぐ使えることを大切にしました。",
+    timeline: [
+      ["2026年9月1日", "メルボルンの交通機関にストレスが爆発する"],
+      ["9月10日", "UI/UXデザインを作り始める"],
+      ["9月12日", "独学で、作りながら勉強を始める"],
+      ["12月6日", "リアルタイムのデータに接続"],
+      ["12月24日", "クリスマスイブにApp Storeで公開"],
+      ["これから", "準備ができ次第、Google Playでも公開"],
+    ],
+    ctaTitle: "次の移動から、MELGOで。",
+    legal:
+      "時刻表とリアルタイムのデータ：Department of Transport and Planning（Transport Victoria）Open Data、CC BY 4.0。MELGOはTransport Victoriaが作ったアプリではなく、提携関係もありません。",
+    privacy: "プライバシーポリシー",
+    support: "サポート",
+    home: "/",
+  },
+  en: {
+    title: "MELGO: Melbourne transit app | KAI NAKAMURA",
+    description:
+      "Live departures, platforms, delay reasons and journey planning for Melbourne trains, trams, buses, V/Line and SkyBus. Free, no sign-up, 15 languages.",
+    store: "https://apps.apple.com/au/app/melgo/id6850192237",
+    storeLabel: "View on the App Store",
+    android: "Android version in preparation",
+    heroTitle: ["Melbourne transit,", "made simple."],
+    heroText:
+      "Live times, platforms, delays and the reasons behind them. A free app for trains, trams and buses that you just open and use.",
+    heroAlt: "MELGO home screen, where you choose a start and destination",
+    questionsTitle: "For those moments at the station.",
+    questions: ["Where does the replacement bus leave from?", "Why has everything stopped?", "Did the platform change?"],
+    questionsText:
+      "Melbourne’s network is large, with frequent planned works, replacement buses and platform changes. The official information is accurate, but it is mostly in English and assumes you already know the network. MELGO puts it in your own language, at a glance.",
+    features: [
+      {
+        img: "live", color: "#0B7A3B",
+        title: "Know when the next one comes.",
+        text: "Live departures and platform numbers, updated every 30 seconds. If a platform changes, its tile changes colour.",
+        alt: "Live departures at Flinders Street station",
+      },
+      {
+        img: "route", color: "#1C2A6B",
+        title: "Find your way, step by step.",
+        text: "Plan across trains, trams, buses, V/Line and SkyBus. Leave now, or work back from the time you need to arrive.",
+        alt: "A one-change journey from Box Hill to Frankston",
+      },
+      {
+        img: "alerts", color: "#F08A00",
+        title: "Delayed? See why.",
+        text: "Replacement buses, delays and planned works, translated automatically. Switch back to the original English at any time.",
+        alt: "Alerts screen listing service changes",
+      },
+      {
+        img: "firstlast", color: "#BE1014",
+        title: "First train, last train.",
+        text: "See the day’s first and last services for every line at your station, so you know how late you can stay out.",
+        alt: "First and last services listed by line",
+      },
+    ],
+    langTitle: "Your language, your way.",
+    langText:
+      "Use MELGO in 15 languages, including the service-change notices as well as the menus. You can also find train and V/Line stations by typing their names in your own language.",
+    langHint: "Tap a language to change the app’s first question.",
+    langAlt: "Language settings with 15 languages",
+    trustTitle: "No account. No tracking.",
+    trustText: "Your location is only used to find nearby stops. It never leaves your phone.",
+    trustAlt: "Settings screen with text size and high contrast options",
+    extras: [
+      ["Works without signal", "The timetable is in the app, so journeys and first and last services work offline."],
+      ["On your Home Screen", "Add the widget to see the next departures without opening the app."],
+      ["Reminds you", "Get a notification when it’s time to leave and when to get off."],
+      ["Easy to read", "Three text sizes, high contrast and a simple view."],
+    ],
+    makingTitle: "Designed, built and released solo.",
+    makingText:
+      "MELGO is an independent app by KAI NAKAMURA, from the first idea through design, development and release. It is made to be easy for newcomers who don’t read English well, older people, and anyone who finds transit apps hard.",
+    timeline: [
+      ["1 September 2026", "Frustration with Melbourne transit boils over"],
+      ["10 September", "UI/UX design begins"],
+      ["12 September", "Self-taught, learning while building"],
+      ["6 December", "Connected to live data"],
+      ["24 December", "Released on the App Store on Christmas Eve"],
+      ["Next", "Coming to Google Play as soon as it’s ready"],
+    ],
+    ctaTitle: "Take MELGO on your next trip.",
+    legal:
+      "Timetable and real-time data: Department of Transport and Planning (Transport Victoria) Open Data, CC BY 4.0. MELGO is not made by or affiliated with Transport Victoria.",
+    privacy: "Privacy policy",
+    support: "Support",
+    home: "/en",
+  },
+};
+const c = content[lang];
+
+// [言語コード, 言語名, アプリのホーム画面の「どこへ行く?」]
+const languages = [
+  ["en", "English", "Where to?"],
+  ["ja", "日本語", "どこへ行く?"],
+  ["zh-Hans", "简体中文", "去哪里?"],
+  ["zh-Hant", "繁體中文", "要去哪裡?"],
+  ["ko", "한국어", "어디로 갈까요?"],
+  ["vi", "Tiếng Việt", "Đi đâu?"],
+  ["th", "ไทย", "ไปที่ไหน?"],
+  ["km", "ខ្មែរ", "ទៅណា?"],
+  ["hi", "हिन्दी", "कहाँ जाना है?"],
+  ["pa", "ਪੰਜਾਬੀ", "ਕਿੱਥੇ ਜਾਣਾ ਹੈ?"],
+  ["ar", "العربية", "إلى أين؟"],
+  ["el", "Ελληνικά", "Πού πάτε;"],
+  ["it", "Italiano", "Dove vai?"],
+  ["fr", "Français", "Où allez-vous ?"],
+  ["tr", "Türkçe", "Nereye?"],
+];
+const firstPhrase = languages.find(([code]) => code === lang)!;
+
+// ヒーローの背景を走る路線 [色, パス, 1周の秒数, 開始のずれ]
+const heroLines = [
+  ["#3be08a", "M-40 640 H420 Q470 640 505 605 L760 350 Q795 315 845 315 H1340", 9, 0],
+  ["#f2b600", "M-40 684 H560 Q610 684 645 649 L1010 284 Q1045 249 1045 199 V-40", 11, -4],
+  ["#f178af", "M560 -40 V60 Q560 110 595 145 L880 430 Q915 465 965 465 H1340", 10, -7],
+  ["#279fd5", "M1340 600 H900 Q850 600 815 565 L700 450 Q665 415 665 365 V-40", 12, -2],
+] as const;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{c.title}</title>
+    <meta name="description" content={c.description} />
+    <meta property="og:title" content={c.title} />
+    <meta property="og:description" content={c.description} />
+    <meta property="og:type" content="website" />
+    <script is:inline>
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <Header />
+    <LanguageToggle />
+
+    <div class="melgo">
+      <section class="hero on">
+        <svg class="lines" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          {heroLines.map(([color, d, dur, delay]) => (
+            <g stroke={color} style={`--dur:${dur}s;--delay:${delay}s`}>
+              <path class="rail" d={d} pathLength="100" />
+              <path class="train" d={d} pathLength="100" />
+            </g>
+          ))}
+        </svg>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="brand"><img src="/images/melgo/icon.png" alt="" width="64" height="64" />MELGO</p>
+            <h1>{c.heroTitle.map((line) => <span class="mask"><span>{line}</span></span>)}</h1>
+            <p class="lead">{c.heroText}</p>
+            <a class="store" href={c.store} target="_blank" rel="noopener noreferrer">{c.storeLabel}</a>
+            <p class="note">{c.android}</p>
+          </div>
+          <div class="phone hero-phone"><img src={img("home")} alt={c.heroAlt} width="640" height="1236" /></div>
+        </div>
+      </section>
+
+      <section class="questions">
+        <div class="wrap questions-grid">
+          <ul>{c.questions.map((q) => <li>{q}</li>)}</ul>
+          <div>
+            <h2>{c.questionsTitle}</h2>
+            <p>{c.questionsText}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="route">
+        <div class="wrap route-map">
+          <img class="runner" src="/images/melgo/runner.png" alt="" width="300" height="199" />
+          {c.features.map((f) => (
+            <article class="stop" style={`--line:${f.color}`}>
+              <div class="stop-copy">
+                <h2>{f.title}</h2>
+                <p>{f.text}</p>
+              </div>
+              <div class="track" aria-hidden="true"><i></i></div>
+              <div class="stage">
+                <div class="phone"><img src={img(f.img)} alt={f.alt} width="640" height="1236" loading="lazy" /></div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="languages">
+        <div class="ticker" aria-hidden="true">
+          {[languages.slice(0, 8), languages.slice(8)].map((row) => (
+            <p>{[...row, ...row].map(([code, , phrase]) => <span lang={code}>{phrase}</span>)}</p>
+          ))}
+        </div>
+        <div class="wrap split">
+          <div class="split-copy">
+            <h2>{c.langTitle}</h2>
+            <p>{c.langText}</p>
+            <p class="phrase" aria-hidden="true"><span lang={firstPhrase[0]}>{firstPhrase[2]}</span></p>
+            <ul>
+              {languages.map(([code, name, phrase]) => (
+                <li><button type="button" lang={code} data-phrase={phrase} aria-pressed={code === lang ? "true" : "false"}>{name}</button></li>
+              ))}
+            </ul>
+            <p class="hint">{c.langHint}</p>
+          </div>
+          <div class="phone"><img src={img("languages")} alt={c.langAlt} width="640" height="1236" loading="lazy" /></div>
+        </div>
+      </section>
+
+      <section class="trust">
+        <div class="wrap split">
+          <div class="split-copy">
+            <h2>{c.trustTitle}</h2>
+            <p>{c.trustText}</p>
+            <dl>{c.extras.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+          </div>
+          <div class="phone"><img src={img("settings")} alt={c.trustAlt} width="640" height="1236" loading="lazy" /></div>
+        </div>
+      </section>
+
+      <section class="making">
+        <div class="wrap">
+          <h2>{c.makingTitle}</h2>
+          <p>{c.makingText}</p>
+          <ol style={`--n:${c.timeline.length}`}>{c.timeline.map(([date, text], i) => <li style={`--i:${i}`}><time>{date}</time>{text}</li>)}</ol>
+        </div>
+      </section>
+
+      <section class="cta">
+        <div class="wrap">
+          <img class="leaper" src="/images/melgo/runner.png" alt="" width="300" height="199" loading="lazy" />
+          <img src="/images/melgo/icon.png" alt="MELGO" width="96" height="96" loading="lazy" />
+          <h2>{c.ctaTitle}</h2>
+          <a class="store" href={c.store} target="_blank" rel="noopener noreferrer">{c.storeLabel}</a>
+          <p class="note">{c.android}</p>
+          <p class="legal">{c.legal}</p>
+          <p class="links">
+            <a href="https://pacific-kai12nz.github.io/melgo-privacy/" target="_blank" rel="noopener noreferrer">{c.privacy}</a>
+            <a href="https://pacific-kai12nz.github.io/melgo-privacy/support/" target="_blank" rel="noopener noreferrer">{c.support}</a>
+            <a href={c.home}>KAI NAKAMURA OFFICIAL</a>
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <Footer />
+  </body>
+</html>
+
+<style is:global>
+  html, body { background: #0b1f3a; margin: 0; }
+</style>
+
+<style>
+  .melgo {
+    --navy: #0b1f3a;
+    --ink: #101820;
+    --sub: #465668;
+    --teal: #46d3d3;
+    --night: radial-gradient(60% 70% at 100% 25%, #23708a 0%, transparent 100%),
+      radial-gradient(60% 60% at 0% 100%, #7a5796 0%, transparent 100%),
+      linear-gradient(#0b1f3a, #1b3f72 55%, #3b356e);
+    font-family: "Inter", "Noto Sans JP", "Hiragino Sans", sans-serif;
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--ink);
+    background: #fff;
+    overflow-x: clip;
+  }
+  .melgo section { overflow: clip; }
+  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+  h1, h2 { font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; word-break: auto-phrase; }
+  h1 { font-size: clamp(33px, 5vw, 60px); }
+  h1 span { display: block; }
+  .mask { overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+  h2 { font-size: clamp(27px, 3.4vw, 42px); margin-bottom: 18px; }
+  p { max-width: 38em; }
+
+  .phone {
+    width: min(300px, 78vw);
+    border-radius: 46px 46px 0 0;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(6, 16, 34, 0.35);
+  }
+  .phone img { display: block; width: 100%; height: auto; }
+
+  .store {
+    display: inline-flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 0 30px;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .store:hover { background: #d9f6f4; }
+  .melgo a:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+  .note { margin-top: 12px; font-size: 14px; color: rgba(255, 255, 255, 0.8); }
+
+  /* ヒーロー */
+  .hero { position: relative; background: var(--night); color: #fff; padding-top: 90px; }
+  .hero-grid { position: relative; display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center; }
+  .hero-copy { padding-block: 56px; }
+  .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; font-size: 30px; font-weight: 800; }
+  .brand img { width: 64px; height: 64px; border-radius: 15px; }
+  .lead { margin: 22px 0 32px; font-size: 18px; max-width: 30em; }
+  .hero-phone { width: 340px; max-height: 590px; margin-top: 56px; align-self: end; border-radius: 52px 52px 0 0; }
+
+  /* 駅での疑問 */
+  .questions { padding-block: 104px; }
+  .questions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .questions ul { list-style: none; padding: 0; display: grid; gap: 18px; justify-items: start; }
+  .questions li {
+    padding: 16px 26px;
+    border-radius: 24px 24px 24px 4px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.5;
+    word-break: auto-phrase;
+  }
+  .questions li:nth-child(2) { margin-left: 56px; }
+  .questions li:nth-child(3) { margin-left: 20px; }
+  .questions p { color: var(--sub); }
+
+  /* 機能: 路線図のように1本の線でつなぐ */
+  .route { background: #eef2f6; padding-block: 72px; }
+  .stop { display: grid; grid-template-columns: 1fr 120px 1fr; gap: 40px; align-items: stretch; }
+  .stop-copy { align-self: center; }
+  .stop-copy p { color: var(--sub); }
+  .track { position: relative; }
+  .track::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 10px; margin-left: -5px; background: #cbd5df; }
+  .track i { position: absolute; inset: 0 auto 0 50%; width: 10px; margin-left: -5px; background: var(--line); transform-origin: top; }
+  .track::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 34px;
+    height: 34px;
+    transform: translate(-50%, -50%);
+    border: 8px solid var(--ink);
+    border-radius: 50%;
+    background: #fff;
+  }
+  .stage { padding: 44px 0; display: flex; justify-content: center; }
+  .stage .phone { height: 480px; border-radius: 46px 46px 24px 24px; }
+  .stop:nth-child(odd) .stop-copy { order: 3; }
+  .stop:nth-child(odd) .track { order: 2; }
+  .stop:nth-child(2) .track i, .stop:nth-child(2) .track::before { border-radius: 5px 5px 0 0; }
+  .stop:last-child .track i, .stop:last-child .track::before { border-radius: 0 0 5px 5px; }
+
+  /* 言語・プライバシー */
+  .split { display: grid; grid-template-columns: 1.4fr 1fr; gap: 72px; align-items: center; }
+  .split-copy { padding-block: 88px; }
+  .split .phone { height: 540px; margin-top: 64px; align-self: end; justify-self: center; }
+  .languages { background: var(--night); color: #fff; }
+  .languages ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; margin-inline: -14px; }
+  .languages button { min-height: 44px; padding: 4px 14px; border-radius: 12px; font: inherit; font-size: 18px; font-weight: 600; color: #fff; transition: background 0.25s, color 0.25s; }
+  .languages button:hover { background: rgba(255, 255, 255, 0.16); }
+  .languages button[aria-pressed="true"] { background: #fff; color: var(--navy); }
+  .languages button:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+  .phrase { height: 1.7em; margin: 20px 0 12px; overflow: hidden; font-size: clamp(36px, 6vw, 76px); font-weight: 800; line-height: 1.7; white-space: nowrap; color: var(--teal); }
+  .phrase span { display: inline-block; }
+  .hint { margin-top: 14px; font-size: 14px; color: rgba(255, 255, 255, 0.8); }
+  .trust .split-copy > p { color: var(--sub); }
+  .trust dl { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; }
+  .trust dt { font-weight: 700; font-size: 18px; }
+  .trust dd { margin: 4px 0 0; font-size: 16px; line-height: 1.7; color: var(--sub); }
+
+  /* 制作 */
+  .making { background: #eef2f6; padding-block: 96px; }
+  .making ol { list-style: none; padding: 0; margin-top: 56px; display: grid; grid-template-columns: repeat(var(--n), 1fr); }
+  .making li { position: relative; padding: 34px 20px 0 0; font-weight: 700; line-height: 1.6; word-break: auto-phrase; text-wrap: balance; }
+  .making li::before { content: ""; position: absolute; top: 7px; left: 0; right: 0; height: 6px; background: #0b7a3b; }
+  .making li:last-child::before { right: auto; width: 10px; }
+  .making li::after { content: ""; position: absolute; top: 0; left: 0; width: 20px; height: 20px; border: 5px solid var(--ink); border-radius: 50%; background: #fff; }
+  .making li:last-child::after { border-style: dashed; border-width: 3px; }
+  .making time { display: block; font-size: 15px; font-weight: 400; color: var(--sub); }
+
+  .cta { background: var(--night); color: #fff; padding-block: 96px 64px; text-align: center; }
+  .cta p { margin-inline: auto; }
+  .cta img { display: block; width: 96px; height: 96px; margin: 0 auto 28px; border-radius: 22px; }
+  .cta .store { margin-top: 10px; }
+  .cta .legal { margin-top: 64px; font-size: 13px; line-height: 1.7; max-width: 52em; color: rgba(255, 255, 255, 0.8); }
+  .links { margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; font-size: 14px; }
+  .links a { color: #fff; text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; }
+
+  /* ===== 動き（.anim は「視差効果を減らす」設定でないときだけ付く） ===== */
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .rail { opacity: 0.22; }
+  .train { stroke-width: 11; stroke-dasharray: 5 95; stroke-dashoffset: -40; }
+  .runner, .cta .leaper { display: none; }
+  .ticker { padding-top: 56px; font-size: clamp(48px, 9vw, 124px); font-weight: 800; line-height: 1.45; color: rgba(255, 255, 255, 0.13); }
+  .ticker p { display: flex; gap: 0.6em; width: max-content; max-width: none; white-space: nowrap; }
+  .ticker p:last-child { margin-left: -60vw; }
+  .hero:not(.on) .train { animation-play-state: paused !important; }
+
+  :global(.anim) .rail { stroke-dasharray: 100; animation: draw 1.8s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+  :global(.anim) .train { animation: run var(--dur) linear var(--delay) infinite, appear 0.6s 1.4s backwards; }
+  @keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+  @keyframes run { from { stroke-dashoffset: 5; } to { stroke-dashoffset: -95; } }
+  @keyframes appear { from { opacity: 0; } }
+
+  :global(.anim) .mask > span { animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) 0.15s backwards; }
+  :global(.anim) .mask + .mask > span { animation-delay: 0.27s; }
+  @keyframes rise { from { transform: translateY(110%) rotate(4deg); } }
+  :global(.anim) .hero-phone { animation: arrive 1.2s cubic-bezier(0.2, 0.9, 0.2, 1) 0.2s backwards; margin-bottom: -36px; transform-origin: 50% 100%; transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.25s ease-out; }
+  @keyframes arrive { from { transform: perspective(1100px) translateY(70%) rotateX(35deg) rotateY(-30deg); } }
+
+  /* 吹き出し: ぽんと順番に出る */
+  :global(.anim) .questions li { transform-origin: 0 100%; transition: transform 0.7s cubic-bezier(0.3, 1.7, 0.5, 1), opacity 0.2s; }
+  :global(.anim) .questions li:nth-child(2) { transition-delay: 0.25s; }
+  :global(.anim) .questions li:nth-child(3) { transition-delay: 0.5s; }
+  :global(.anim) .questions ul:not(.in) li { transform: scale(0.3) rotate(-8deg); opacity: 0; }
+
+  /* カンガルーが路線を跳ねて進む */
+  .route-map { position: relative; }
+  :global(.anim) .runner { display: block; position: absolute; z-index: 2; top: 0; left: 0; width: 104px; max-width: none; height: auto; will-change: transform; pointer-events: none; }
+  :global(.anim) .track::after { transition: border-color 0.3s, transform 0.5s cubic-bezier(0.3, 1.8, 0.5, 1); }
+  :global(.anim) .here .track::after { border-color: var(--line); transform: translate(-50%, -50%) scale(1.25); }
+  :global(.anim) .stage .phone { transform: perspective(1100px) translateY(var(--ty, 0)) rotateX(var(--tx, 0deg)) rotateY(var(--tz, 0deg)); }
+
+  /* 制作の年表: 線がのびる */
+  :global(.anim) .making li::before { transform-origin: 0 0; transition: transform 0.5s linear; }
+  :global(.anim) .making li::after { transition: transform 0.4s cubic-bezier(0.3, 1.8, 0.5, 1); }
+  :global(.anim) .making li::before, :global(.anim) .making li::after { transition-delay: calc(var(--i) * 0.4s); }
+  :global(.anim) .making ol:not(.in) li::before { transform: scaleX(0); }
+  :global(.anim) .making ol:not(.in) li::after { transform: scale(0); }
+
+  /* ===== スクロール連動: スクロールした分だけ進み、戻すと逆に動く ===== */
+  @supports (animation-timeline: view()) {
+    :global(.anim) :is(
+      .questions h2, .questions-grid p, .questions li, .stop-copy, .split-copy > h2, .split-copy > p:not(.phrase),
+      .split .phone, .languages li, .trust dl > div, .making h2, .making p, .cta h2, .cta .wrap > img, .ticker p
+    ) { animation: from-below linear both; animation-timeline: view(); animation-range: entry 0% cover 32%; }
+    @keyframes from-below { from { opacity: 0; translate: 0 90px; } }
+
+    /* ヒーロー: 文字は先に流れ、スマホは大きくなりながら残る */
+    .hero { view-timeline: --hero; }
+    :global(.anim) .hero-copy { animation: hero-copy linear both; animation-timeline: --hero; animation-range: exit 0% exit 90%; }
+    @keyframes hero-copy { to { opacity: 0; translate: -120px -60px; } }
+    :global(.anim) .hero-phone { animation: arrive 1.2s cubic-bezier(0.2, 0.9, 0.2, 1) 0.2s backwards, hero-phone linear both; animation-timeline: auto, --hero; animation-range: normal, exit 0% exit 100%; }
+    @keyframes hero-phone { to { scale: 1.18; rotate: -7deg; } }
+    :global(.anim) .lines { animation: lines linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+    @keyframes lines { to { translate: 0 26%; scale: 1.15; } }
+
+    /* 吹き出し: 左右から飛び込む */
+    :global(.anim) .questions li, :global(.anim) .questions ul:not(.in) li { transform: none; opacity: 1; transition: none; }
+    :global(.anim) .questions li { animation-name: bubble; animation-range: entry 0% cover 30%; }
+    :global(.anim) .questions li:nth-child(2) { --from: 70vw; --spin: 14deg; }
+    @keyframes bubble { from { opacity: 0; translate: var(--from, -60vw) 0; rotate: var(--spin, -14deg); } 80% { opacity: 1; translate: 0 0; rotate: calc(var(--spin, -14deg) * -0.25); } to { translate: 0 0; rotate: 0deg; } }
+
+    /* 機能: 文章が線の外側からすべり込む */
+    :global(.anim) .stop-copy { animation-name: slide; animation-range: entry 0% cover 34%; }
+    :global(.anim) .stop:nth-child(odd) .stop-copy { --from: 140px; }
+    @keyframes slide { from { opacity: 0; translate: var(--from, -140px) 40px; } }
+
+    /* 言語: 大きなことばが左右に流れる */
+    :global(.anim) .ticker p { animation-name: ticker; animation-range: cover; }
+    :global(.anim) .ticker p:last-child { animation-direction: reverse; }
+    @keyframes ticker { from { translate: 4vw 0; } to { translate: -46vw 0; } }
+    :global(.anim) .languages li { animation-name: pop; animation-range: entry 0% cover 22%; }
+    :global(.anim) .languages li:nth-child(3n + 2) { animation-range: entry 30% cover 26%; }
+    :global(.anim) .languages li:nth-child(3n) { animation-range: entry 60% cover 30%; }
+    @keyframes pop { from { opacity: 0; scale: 0.4; } 75% { opacity: 1; scale: 1.1; } }
+
+    /* スマホ: 起き上がりながら、最後までゆっくり動き続ける */
+    :global(.anim) .split .phone { margin-bottom: -28px; transform-origin: 50% 100%; animation-name: stand; animation-range: cover; }
+    @keyframes stand { from { transform: perspective(1100px) translateY(45%) rotateX(40deg) rotateZ(10deg); } 45% { transform: perspective(1100px) translateY(4%) rotateX(0deg) rotateZ(0deg); } to { transform: perspective(1100px) translateY(0) rotateZ(-5deg); } }
+    :global(.anim) .trust dl > div:nth-child(even) { animation-range: entry 40% cover 40%; }
+
+    /* 年表: 線がスクロールに合わせてのびる */
+    .making ol { view-timeline: --years; }
+    :global(.anim) .making ol li::before, :global(.anim) .making ol:not(.in) li::before { transform: none; transition: none; animation: grow-x linear both; animation-timeline: --years; animation-range: cover var(--a) cover var(--b); }
+    :global(.anim) .making ol li::after, :global(.anim) .making ol:not(.in) li::after { transform: none; transition: none; animation: dot linear both; animation-timeline: --years; animation-range: cover calc(var(--a) - 5%) cover var(--a); }
+    .making li { --step: calc(30% / var(--n)); --a: calc(14% + var(--i) * var(--step)); --b: calc(var(--a) + var(--step)); }
+    @keyframes grow-x { from { transform: scaleX(0); } }
+    @keyframes grow-y { from { transform: scaleY(0); } }
+    @keyframes dot { from { transform: scale(0); } 70% { transform: scale(1.4); } }
+
+    /* 最後: カンガルーが画面を横切る */
+    .cta { position: relative; view-timeline: --cta; }
+    :global(.anim) .cta .leaper { display: block; position: absolute; top: 40px; left: 0; width: 150px; height: auto; margin: 0; border-radius: 0; animation: leap linear both; animation-timeline: --cta; animation-range: entry 15% entry 100%; }
+    @keyframes leap {
+      0% { translate: -20vw 60px; rotate: -18deg; }
+      16% { translate: 2vw -10px; rotate: 0deg; }
+      33% { translate: 22vw 60px; rotate: 16deg; }
+      34% { rotate: -18deg; }
+      50% { translate: 42vw -40px; rotate: 0deg; }
+      66% { translate: 62vw 60px; rotate: 16deg; }
+      67% { rotate: -18deg; }
+      100% { translate: calc(84vw - 90px) 20px; rotate: 0deg; }
+    }
+  }
+
+  @media (max-width: 800px) {
+    .lines { top: auto; height: 46%; mask-image: linear-gradient(transparent, #000 45%); }
+    :global(.anim) .runner { width: 54px; }
+    :global(.anim) .making ol li::before, :global(.anim) .making ol:not(.in) li::before { animation-name: grow-y; }
+    :global(.anim) .cta .leaper { width: 84px; top: 20px; }
+    .ticker { padding-top: 36px; }
+    :global(.anim) .making ol:not(.in) li::before { transform: scaleY(0); }
+    .melgo { font-size: 16px; }
+    .hero { padding-top: 70px; }
+    .hero-grid, .questions-grid, .split { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .hero-copy { padding-block: 44px 40px; }
+    .brand { margin-bottom: 22px; font-size: 26px; }
+    .brand img { width: 54px; height: 54px; }
+    .lead { font-size: 16px; margin: 16px 0 26px; }
+    .hero-phone { width: min(300px, 78vw); max-height: 440px; margin: 0 auto; }
+
+    .questions { padding-block: 72px; }
+    .questions-grid { gap: 44px; }
+    .questions li { font-size: 17px; padding: 13px 20px; }
+    .questions li:nth-child(2) { margin-left: 28px; }
+    .questions li:nth-child(3) { margin-left: 10px; }
+
+    .route { padding-block: 40px; }
+    .stop { grid-template-columns: 26px minmax(0, 1fr); gap: 0 20px; }
+    .track { grid-column: 1; grid-row: 1 / 3; }
+    .track::after { top: 58px; width: 28px; height: 28px; border-width: 6px; }
+    .stop-copy, .stop:nth-child(odd) .stop-copy { grid-column: 2; order: 0; padding-top: 40px; }
+    .stage { grid-column: 2; padding: 24px 0 36px; justify-content: flex-start; }
+    .stage .phone { width: min(270px, 100%); height: 400px; border-radius: 40px 40px 20px 20px; }
+
+    .split-copy { padding-block: 72px 44px; }
+    .split .phone { height: 420px; margin-top: 0; }
+    .languages button { font-size: 16px; padding-inline: 12px; }
+    .trust dl { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+
+    .making { padding-block: 72px; }
+    .making ol { grid-template-columns: minmax(0, 1fr); margin-top: 36px; }
+    .making li { padding: 0 0 26px 38px; }
+    .making li::before { top: 4px; bottom: 0; left: 7px; right: auto; width: 6px; height: auto; }
+    .making li:last-child { padding-bottom: 0; }
+    .making li:last-child::before { display: none; }
+    .making li::after { top: 3px; }
+    .cta { padding-block: 72px 48px; }
+  }
+</style>
+
+<script>
+  const $$ = <T extends HTMLElement>(q: string) => [...document.querySelectorAll<T>(q)];
+  const animated = document.documentElement.classList.contains("anim");
+  const clamp = (n: number, min = 0, max = 1) => Math.min(max, Math.max(min, n));
+
+  // 言語の切りかえ: 見えている間は自動で進み、押すと選んだ言語で止まる
+  const phrase = document.querySelector<HTMLElement>(".phrase span")!;
+  const buttons = $$<HTMLButtonElement>(".languages button");
+  let auto = animated;
+  let current = buttons.findIndex((b) => b.getAttribute("aria-pressed") === "true");
+
+  const choose = (index: number) => {
+    buttons[current].setAttribute("aria-pressed", "false");
+    current = index;
+    const button = buttons[current];
+    button.setAttribute("aria-pressed", "true");
+    phrase.textContent = button.dataset.phrase!;
+    phrase.lang = button.lang;
+    if (animated) {
+      phrase.getAnimations().forEach((a) => a.cancel());
+      phrase.animate(
+        [{ transform: "translateY(90%) rotate(5deg)" }, { transform: "none" }],
+        { duration: 550, easing: "cubic-bezier(.2,1.3,.4,1)" },
+      );
+    }
+  };
+  buttons.forEach((b, i) => b.addEventListener("click", () => { auto = false; choose(i); }));
+
+  if (animated) {
+    let timer = 0;
+    new IntersectionObserver(([entry]) => {
+      clearInterval(timer);
+      if (entry.isIntersecting) timer = window.setInterval(() => auto && choose((current + 1) % buttons.length), 1700);
+    }).observe(phrase.parentElement!);
+
+    // 見えたら一度だけ動かす
+    const once = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); once.unobserve(e.target); }
+    }, { threshold: 0.3 });
+    $$(".questions ul, .making ol").forEach((el) => once.observe(el));
+
+    // ヒーローのスマホがポインターの方を向く
+    const hero = document.querySelector<HTMLElement>(".hero")!;
+    new IntersectionObserver(([entry]) => hero.classList.toggle("on", entry.isIntersecting)).observe(hero);
+    const heroPhone = document.querySelector<HTMLElement>(".hero-phone")!;
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      hero.addEventListener("pointermove", (e) => {
+        heroPhone.style.setProperty("--ry", `${(e.clientX / innerWidth - 0.5) * 22}deg`);
+        heroPhone.style.setProperty("--rx", `${(0.5 - e.clientY / innerHeight) * 14}deg`);
+      });
+      hero.addEventListener("pointerleave", () => {
+        heroPhone.style.setProperty("--ry", "0deg");
+        heroPhone.style.setProperty("--rx", "0deg");
+      });
+    }
+
+    // カンガルー: スクロールした分だけ、線の左右へ跳ねながら駅へ進む
+    const HOPS = 4;
+    const map = document.querySelector<HTMLElement>(".route-map")!;
+    const runner = document.querySelector<HTMLElement>(".runner")!;
+    const stops = $$(".stop").map((el) => ({
+      el,
+      track: el.querySelector<HTMLElement>(".track")!,
+      fill: el.querySelector<HTMLElement>(".track i")!,
+      phone: el.querySelector<HTMLElement>(".phone")!,
+      side: 1, top: 0, height: 0, dot: 0,
+    }));
+    let small = false, width = 0, height = 0, lineX = 0, position = -1, facing = 1, frame = 0;
+
+    const measure = () => {
+      small = innerWidth <= 800;
+      width = runner.offsetWidth;
+      height = runner.offsetHeight;
+      for (const s of stops) {
+        s.top = s.el.offsetTop;
+        s.height = s.el.offsetHeight;
+        s.dot = s.top + (small ? 58 : s.height / 2);
+        s.side = s.phone.offsetLeft > s.track.offsetLeft ? 1 : -1;
+      }
+      lineX = stops[0].track.offsetLeft + stops[0].track.offsetWidth / 2;
+      wake();
+    };
+
+    const draw = () => {
+      frame = 0;
+      const mapTop = map.getBoundingClientRect().top;
+      const focus = innerHeight * 0.55 - mapTop;
+
+      // focus が何番目の駅の間にあるか（0〜駅数-1）
+      let target = 0;
+      for (let i = 0; i < stops.length - 1; i++) {
+        target += clamp((focus - stops[i].dot) / (stops[i + 1].dot - stops[i].dot));
+      }
+      if (position < 0) position = target;
+      const gap = target - position;
+      if (Math.abs(gap) > 0.02) facing = Math.sign(gap);
+      position = Math.abs(gap) < 0.0005 ? target : position + gap * 0.14;
+
+      // 1区間を4回で跳ぶ。着地で少し止まる
+      const total = position * HOPS;
+      const hop = Math.min(Math.floor(total), (stops.length - 1) * HOPS - 1);
+      const raw = clamp((total - hop - 0.15) / 0.7);
+      const t = raw * raw * (3 - 2 * raw);
+      const at = (hop + t) / HOPS;
+      const from = Math.min(Math.floor(at), stops.length - 2);
+      const y = stops[from].dot + (stops[from + 1].dot - stops[from].dot) * (at - from);
+      const direction = hop % 2 ? -1 : 1;
+      const reach = small ? 9 : 44;
+      const air = Math.sin(Math.PI * t);
+      const x = lineX + direction * reach * (2 * t - 1);
+      const look = direction * facing;
+      runner.style.transform =
+        `translate(${x - width / 2}px, ${y - height / 2 - air * (small ? 20 : 46)}px) ` +
+        `scaleX(${look}) rotate(${(t - 0.5) * air * 44 * facing}deg) scale(${1 - air * 0.06}, ${1 + air * 0.1})`;
+
+      const last = stops.length - 1;
+      stops.forEach((s, i) => {
+        const end = i === last && at >= last - 0.001 ? s.top + s.height : y;
+        s.fill.style.transform = `scaleY(${clamp((end - s.top) / s.height)})`;
+        s.el.classList.toggle("here", y >= s.dot - 4 && focus > stops[0].dot - innerHeight * 0.4);
+        // スマホは画面の中央に来るほど正面を向く
+        const phoneY = mapTop + s.top + s.height / 2 - innerHeight / 2;
+        const off = clamp(phoneY / innerHeight, -1, 1);
+        const turn = Math.sign(off) * Math.max(0, Math.abs(off) - 0.12);
+        s.phone.style.setProperty("--ty", `${turn * 60}px`);
+        s.phone.style.setProperty("--tx", `${-turn * 24}deg`);
+        s.phone.style.setProperty("--tz", `${small ? 0 : -turn * s.side * 38}deg`);
+      });
+
+      if (position !== target) wake();
+    };
+    function wake() { if (!frame) frame = requestAnimationFrame(draw); }
+
+    runner.addEventListener("load", measure);
+    addEventListener("scroll", wake, { passive: true });
+    new ResizeObserver(measure).observe(map);
+    addEventListener("resize", measure);
+  }
+</script>
